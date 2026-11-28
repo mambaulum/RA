@@ -337,6 +337,7 @@
             <div class="menu-item" data-page="subjects"><span class="icon"><i data-lucide="layers"></i></span> Aspek Perkembangan</div>
             <div class="menu-item" data-page="jadwal"><span class="icon"><i data-lucide="calendar-days"></i></span> Jadwal</div>
             <div class="menu-item" data-page="kalender-akademik"><span class="icon"><i data-lucide="calendar"></i></span> Kalender Akademik</div>
+            <div class="menu-item" data-page="jadwal-ujian"><span class="icon"><i data-lucide="file-check-2"></i></span> Jadwal Asesmen & Aturan</div>
             <div class="menu-item" data-page="setting-jam"><span class="icon"><i data-lucide="clock"></i></span> Setting Jam</div>
           </div>
         </div>
@@ -473,6 +474,11 @@
           <div style="margin-top:20px;">
             <h3 style="font-size:16px;font-weight:700;margin-bottom:12px;">📅 Jadwal Hari Ini</h3>
             <div id="dashboardJadwalList"><div style="text-align:center;padding:12px;color:#6b7280;">Belum ada jadwal</div></div>
+          </div>
+
+          <div style="margin-top:20px;">
+            <h3 style="font-size:16px;font-weight:700;margin-bottom:12px;">📝 Asesmen Terdekat</h3>
+            <div id="dashboardUjianList"><div style="text-align:center;padding:12px;color:#6b7280;">Belum ada jadwal asesmen</div></div>
           </div>
 
           <div style="margin-top:20px;">
@@ -1260,7 +1266,7 @@
       <div id="page-kalender-akademik" class="page-content" style="display:none;">
         <div class="card">
           <h3 style="font-size:18px;font-weight:700;margin-bottom:4px;">🗓️ Kalender Akademik</h3>
-          <p style="color:#6b7280;font-size:13px;margin-bottom:16px;">Daftar hari libur, kegiatan sekolah, ujian, dan hari besar keagamaan.</p>
+          <p style="color:#6b7280;font-size:13px;margin-bottom:16px;">Daftar hari libur, kegiatan sekolah, asesmen, dan hari besar keagamaan.</p>
 
           <div id="kalenderAdminForm" style="display:none;background:#f8fafc;border-radius:10px;padding:14px;margin-bottom:16px;">
             <div class="grid-2" style="margin-bottom:10px;">
@@ -1269,7 +1275,7 @@
                 <option value="libur_nasional">🔴 Libur Nasional</option>
                 <option value="libur_semester">🟠 Libur Semester</option>
                 <option value="kegiatan_sekolah">🟢 Kegiatan Sekolah</option>
-                <option value="ujian">🔵 Ujian/Penilaian</option>
+                <option value="ujian">🔵 Asesmen/Penilaian</option>
                 <option value="hari_besar_agama">🟣 Hari Besar Keagamaan</option>
               </select></div>
             </div>
@@ -1286,11 +1292,84 @@
               <option value="libur_nasional">🔴 Libur Nasional</option>
               <option value="libur_semester">🟠 Libur Semester</option>
               <option value="kegiatan_sekolah">🟢 Kegiatan Sekolah</option>
-              <option value="ujian">🔵 Ujian/Penilaian</option>
+              <option value="ujian">🔵 Asesmen/Penilaian</option>
               <option value="hari_besar_agama">🟣 Hari Besar Keagamaan</option>
             </select>
           </div>
           <div id="kalenderAkademikList"><div style="text-align:center;padding:20px;color:#6b7280;">Memuat kalender...</div></div>
+        </div>
+      </div>
+
+      <div id="page-jadwal-ujian" class="page-content" style="display:none;">
+        <div class="card">
+          <h3 style="font-size:18px;font-weight:700;margin-bottom:4px;">📝 Jadwal Asesmen & Aturan</h3>
+          <p style="color:#6b7280;font-size:13px;margin-bottom:12px;">Jadwal kegiatan asesmen/penilaian anak serta aturan dan tata tertib yang berlaku di RA, termasuk aturan di luar asesmen.</p>
+          <div style="display:flex;gap:8px;margin-bottom:12px;">
+            <button class="btn btn-primary" id="juTabJadwal" onclick="juGantiTab('jadwal')" style="flex:1;">📅 Jadwal Asesmen</button>
+            <button class="btn btn-soft" id="juTabAturan" onclick="juGantiTab('aturan')" style="flex:1;">📜 Aturan & Tata Tertib</button>
+          </div>
+
+          <div id="juPanelJadwal">
+            <div id="juFormJadwal" style="display:none;background:#f8fafc;border-radius:10px;padding:14px;margin-bottom:16px;">
+              <div style="margin-bottom:10px;"><label class="label">Nama Kegiatan Asesmen</label><input type="text" class="field" id="juNama" placeholder="Contoh: Asesmen Sumatif Akhir Semester" maxlength="150"></div>
+              <div class="grid-2" style="margin-bottom:10px;">
+                <div><label class="label">Tanggal Mulai</label><input type="date" class="field" id="juTanggal"></div>
+                <div><label class="label">Tanggal Selesai (opsional)</label><input type="date" class="field" id="juTanggalAkhir"></div>
+              </div>
+              <div class="grid-2" style="margin-bottom:10px;">
+                <div><label class="label">Jam (opsional)</label><input type="text" class="field" id="juJam" placeholder="Contoh: 08.00 - 09.30" maxlength="40"></div>
+                <div><label class="label">Kelas</label><input type="text" class="field" id="juKelas" placeholder="Kosongkan = Semua Kelas" maxlength="40"></div>
+              </div>
+              <div style="margin-bottom:10px;"><label class="label">Keterangan (opsional)</label><input type="text" class="field" id="juKeterangan" placeholder="Catatan tambahan" maxlength="200"></div>
+              <button class="btn btn-primary" id="juBtnSimpan" onclick="guardedCall(this, juSimpanJadwal)">💾 Simpan Jadwal Asesmen</button>
+              <button class="btn btn-soft" id="juBtnBatal" style="display:none;" onclick="juBatalEdit()">✖ Batal Edit</button>
+              <button class="btn btn-soft" id="juBtnImpor" onclick="guardedCall(this, juImporKalender)">📥 Ambil dari Kalender Akademik</button>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+              <select class="field" id="juFilterWaktu" style="max-width:190px;" onchange="juRenderJadwal()">
+                <option value="mendatang">Mendatang & berlangsung</option>
+                <option value="lalu">Sudah lewat</option>
+                <option value="semua">Semua</option>
+              </select>
+              <button class="btn btn-soft" onclick="juCetak()">🖨️ Cetak</button>
+            </div>
+            <div id="juJadwalList"></div>
+          </div>
+
+          <div id="juPanelAturan" style="display:none;">
+            <div id="juFormAturan" style="display:none;background:#f8fafc;border-radius:10px;padding:14px;margin-bottom:16px;">
+              <div style="margin-bottom:10px;"><label class="label">Kategori</label><select class="field" id="atKategori">
+                <option value="umum">📌 Umum</option>
+                <option value="kehadiran">🕗 Kehadiran & Disiplin</option>
+                <option value="seragam">👕 Seragam & Kerapian</option>
+                <option value="penjemputan">🚸 Antar-Jemput & Keamanan</option>
+                <option value="kesehatan">🧼 Kesehatan & Kebersihan</option>
+                <option value="ortu">👨‍👩‍👧 Tata Tertib Orang Tua/Wali</option>
+                <option value="guru">👩‍🏫 Aturan Guru</option>
+                <option value="ujian">📝 Aturan Asesmen/Penilaian</option>
+              </select></div>
+              <div style="margin-bottom:10px;"><label class="label">Judul Aturan</label><input type="text" class="field" id="atJudul" placeholder="Contoh: Jam masuk dan pulang" maxlength="150"></div>
+              <div style="margin-bottom:10px;"><label class="label">Isi Aturan</label><textarea class="field" id="atIsi" rows="4" placeholder="Tulis isi aturan (boleh beberapa baris)" maxlength="1500"></textarea></div>
+              <button class="btn btn-primary" id="atBtnSimpan" onclick="guardedCall(this, juSimpanAturan)">💾 Simpan Aturan</button>
+              <button class="btn btn-soft" id="atBtnBatal" style="display:none;" onclick="juBatalEdit()">✖ Batal Edit</button>
+              <button class="btn btn-soft" onclick="guardedCall(this, juIsiAturanContoh)">✨ Isi Contoh Aturan Standar RA</button>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+              <select class="field" id="juFilterKategori" style="max-width:240px;" onchange="juRenderAturan()">
+                <option value="">Semua Kategori</option>
+                <option value="umum">📌 Umum</option>
+                <option value="kehadiran">🕗 Kehadiran & Disiplin</option>
+                <option value="seragam">👕 Seragam & Kerapian</option>
+                <option value="penjemputan">🚸 Antar-Jemput & Keamanan</option>
+                <option value="kesehatan">🧼 Kesehatan & Kebersihan</option>
+                <option value="ortu">👨‍👩‍👧 Tata Tertib Orang Tua/Wali</option>
+                <option value="guru">👩‍🏫 Aturan Guru</option>
+                <option value="ujian">📝 Aturan Asesmen/Penilaian</option>
+              </select>
+              <button class="btn btn-soft" onclick="juCetak()">🖨️ Cetak</button>
+            </div>
+            <div id="juAturanList"></div>
+          </div>
         </div>
       </div>
 
@@ -1501,7 +1580,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js"></script>
   <script src="https://unpkg.com/lucide@0.462.0/dist/umd/lucide.js"></script>
   <script src="js/00-core.js?v=6"></script>
-  <script src="js/01-auth.js?v=6"></script>
+  <script src="js/01-auth.js?v=7"></script>
   <script src="js/02-nav-dashboard.js?v=6"></script>
   <script src="js/03-students.js?v=5"></script>
   <script src="js/04-subjects-attendance-infaq.js?v=5"></script>
@@ -1510,11 +1589,12 @@
   <script src="js/07-teacher-attendance-qr.js?v=8"></script>
   <script src="js/08-teachers-rekap.js?v=7"></script>
   <script src="js/09-honor-surat-jadwal.js?v=9"></script>
-  <script src="js/10-kalender-promotion-alumni.js?v=5"></script>
+  <script src="js/10-kalender-promotion-alumni.js?v=7"></script>
   <script src="js/11-setting-laporan-user-admin.js?v=5"></script>
   <script src="js/12-profil-tahunajaran.js?v=6"></script>
   <script src="js/13-appinit.js?v=5"></script>
   <script src="js/14-kebiasaan.js?v=1"></script>
+  <script src="js/15-jadwal-ujian-aturan.js?v=5"></script>
 
   <!-- Tombol mengambang (FAB) gaya WhatsApp - default: scroll ke atas.
        Hanya tampil di dalam appPage (setelah login) dan saat halaman

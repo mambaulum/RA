@@ -3,7 +3,7 @@
     // ============================================================
     const KATEGORI_KALENDER_LABEL = {
       libur_nasional: '🔴 Libur Nasional', libur_semester: '🟠 Libur Semester',
-      kegiatan_sekolah: '🟢 Kegiatan Sekolah', ujian: '🔵 Ujian/Penilaian', hari_besar_agama: '🟣 Hari Besar Keagamaan'
+      kegiatan_sekolah: '🟢 Kegiatan Sekolah', ujian: '🔵 Asesmen/Penilaian', hari_besar_agama: '🟣 Hari Besar Keagamaan'
     };
     const KATEGORI_KALENDER_WARNA = {
       libur_nasional: '#dc2626', libur_semester: '#d97706',
@@ -119,7 +119,6 @@
       { tanggal: '2027-03-10', kategori: 'hari_besar_agama', judul: 'Hari Raya Idulfitri 1448 H (Hari ke-1)', keterangan: 'Menyesuaikan ketetapan pemerintah' },
       { tanggal: '2027-03-11', kategori: 'hari_besar_agama', judul: 'Hari Raya Idulfitri 1448 H (Hari ke-2)', keterangan: 'Menyesuaikan ketetapan pemerintah' },
       { tanggal: '2027-03-26', kategori: 'libur_nasional', judul: 'Wafat Isa Almasih' },
-      { tanggal: '2027-03-29', kategori: 'ujian', judul: 'Ujian Madrasah (UM)', keterangan: 's.d. 15 Mei 2027' },
       { tanggal: '2027-05-24', kategori: 'ujian', judul: 'ASAS (Asesmen Sumatif Akhir Semester) Genap', keterangan: 's.d. 5 Juni 2027' },
       { tanggal: '2027-06-21', kategori: 'libur_semester', judul: 'Libur Akhir Tahun Ajaran 2026/2027', keterangan: 's.d. 10 Juli 2027' }
     ];

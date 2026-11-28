@@ -35,7 +35,7 @@
         attendance: 'Absensi', infaq: 'Infaq', grades: 'Nilai', anekdot: 'Catatan Anekdot', 'rapor-narasi': 'Rapor Narasi', journal: 'Jurnal Mengajar', kebiasaan: '7 Kebiasaan Anak', 'teacher-attendance': 'Absen Guru', 'buku-induk': 'Buku Induk',
         'riwayat-absen-saya': 'Riwayat Absen Saya',
         rekap: 'Rekap', 'rekap-nilai': 'Rekap Nilai', honor: 'Honor', surat: 'Surat & Ijin',
-        jadwal: 'Jadwal', 'kalender-akademik': 'Kalender Akademik', promotion: 'Kenaikan Kelas', alumni: 'Alumni', 'setting-jam': 'Setting Jam',
+        jadwal: 'Jadwal', 'kalender-akademik': 'Kalender Akademik', 'jadwal-ujian': 'Jadwal Asesmen & Aturan', promotion: 'Kenaikan Kelas', alumni: 'Alumni', 'setting-jam': 'Setting Jam',
         laporan: 'Laporan', 'user-management': 'Manajemen User', admin: 'Admin'
       };
       const titleEl = document.getElementById('pageTitle');
@@ -47,7 +47,7 @@
         attendance: loadAttendance, infaq: loadInfaq, grades: loadGrades, anekdot: loadAnekdot, 'rapor-narasi': loadRaporNarasi, journal: loadJournal, kebiasaan: loadKebiasaan, 'buku-induk': loadBukuInduk,
         'teacher-attendance': loadTeacherAttendance, rekap: loadRekap, 'rekap-nilai': loadRekapNilai,
         'riwayat-absen-saya': loadRiwayatAbsenSaya,
-        honor: loadHonor, surat: loadSurat, jadwal: loadJadwal, 'kalender-akademik': loadKalenderAkademik, promotion: loadPromotion, alumni: loadAlumni,
+        honor: loadHonor, surat: loadSurat, jadwal: loadJadwal, 'kalender-akademik': loadKalenderAkademik, 'jadwal-ujian': loadJadwalUjian, promotion: loadPromotion, alumni: loadAlumni,
         'setting-jam': loadSettingJam, laporan: loadLaporan, 'user-management': loadUserManagement, admin: loadAdmin
       };
       startPageProgress();
@@ -132,6 +132,7 @@
             `).join('');
           }
         }
+        if (typeof juMuatDashboard === 'function') juMuatDashboard();
         showLoading(false);
       } catch (error) {
         console.error('Dashboard error:', error);

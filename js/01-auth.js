@@ -130,15 +130,15 @@
     // dari console browser.
     const ROLE_PAGES = {
       admin: ['dashboard', 'profil', 'students', 'buku-induk', 'subjects', 'attendance', 'grades', 'anekdot', 'rapor-narasi', 'journal', 'kebiasaan', 'teacher-attendance',
-        'rekap', 'rekap-nilai', 'honor', 'surat', 'jadwal', 'kalender-akademik', 'promotion', 'alumni', 'setting-jam', 'laporan', 'user-management', 'admin'
+        'rekap', 'rekap-nilai', 'honor', 'surat', 'jadwal', 'kalender-akademik', 'jadwal-ujian', 'promotion', 'alumni', 'setting-jam', 'laporan', 'user-management', 'admin'
       ],
       kepsek: ['dashboard', 'profil', 'students', 'buku-induk', 'subjects', 'attendance', 'grades', 'anekdot', 'rapor-narasi', 'journal', 'kebiasaan', 'teacher-attendance',
-        'rekap', 'rekap-nilai', 'honor', 'surat', 'jadwal', 'kalender-akademik', 'promotion', 'alumni', 'setting-jam', 'laporan'
+        'rekap', 'rekap-nilai', 'honor', 'surat', 'jadwal', 'kalender-akademik', 'jadwal-ujian', 'promotion', 'alumni', 'setting-jam', 'laporan'
       ],
       wali_kelas: ['dashboard', 'profil', 'students', 'subjects', 'attendance', 'grades', 'anekdot', 'rapor-narasi', 'journal', 'kebiasaan', 'teacher-attendance',
-        'rekap', 'surat', 'jadwal', 'kalender-akademik'
+        'rekap', 'surat', 'jadwal', 'kalender-akademik', 'jadwal-ujian'
       ],
-      guru: ['dashboard', 'profil', 'attendance', 'grades', 'anekdot', 'rapor-narasi', 'journal', 'kebiasaan', 'riwayat-absen-saya', 'surat', 'jadwal', 'kalender-akademik']
+      guru: ['dashboard', 'profil', 'attendance', 'grades', 'anekdot', 'rapor-narasi', 'journal', 'kebiasaan', 'riwayat-absen-saya', 'surat', 'jadwal', 'kalender-akademik', 'jadwal-ujian']
     };
 
     // Infaq TIDAK memakai ROLE_PAGES biasa - ini per-AKUN (petugas yang
@@ -377,6 +377,9 @@
           <button type="button" class="portal-bottom-nav-item" data-target-sec="portalSecInfaq" aria-label="Infaq">
             <span class="bn-icon"><i data-lucide="wallet"></i></span><span>Infaq</span>
           </button>
+          <button type="button" class="portal-bottom-nav-item" data-target-sec="portalSecInfo" aria-label="Info Sekolah">
+            <span class="bn-icon"><i data-lucide="megaphone"></i></span><span>Info</span>
+          </button>
         </div>
       </nav>`;
     }
@@ -598,6 +601,11 @@
         const namaBulan = new Date(`${periode}-01T00:00:00`).toLocaleDateString('id-ID', { month: 'long', year: 'numeric' });
         const namaSekolah = window.__profilSekolah?.nama || 'RA Mambaul Ulum';
 
+        // Info Sekolah (jadwal asesmen & aturan). Kegagalan bagian ini tidak boleh
+        // menggagalkan seluruh portal, jadi dibungkus sendiri.
+        let infoSekolahHtml = '';
+        try { if (typeof juPortalHtml === 'function') infoSekolahHtml = await juPortalHtml(student.kelas); } catch (e) { console.warn('Info sekolah portal gagal dimuat:', e); }
+
         content.innerHTML = `
           <div style="text-align:center;margin-bottom:16px;">
             <div style="width:64px;height:64px;border-radius:50%;background:#0f3b2c;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:26px;margin:0 auto 10px;overflow:hidden;">${fotoUrl ? `<img src="${fotoUrl}" style="width:100%;height:100%;object-fit:cover;">` : escapeHtml((student.nama || '?').trim().charAt(0).toUpperCase())}</div>
@@ -633,6 +641,7 @@
             <p style="font-size:16px;font-weight:700;color:#92400e;">${weeksPaid}/${weeksInMonth} minggu ${weeksPaid >= weeksInMonth ? '(Lunas ✅)' : ''}</p>
             <p style="font-size:11px;color:#78350f;">Total setor: Rp ${totalSetor.toLocaleString('id-ID')}</p>
           </div>
+          ${infoSekolahHtml}
         `;
         tampilkanNavPortal(true);
         if (typeof lucide !== 'undefined') lucide.createIcons();
