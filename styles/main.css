@@ -1149,3 +1149,47 @@ body.dark-mode .kb-tabel th:first-child, body.dark-mode .kb-tabel td:first-child
   #page-journal .pagination button { flex: 1 1 0; min-height: 42px; }
   #page-journal .pagination select { min-height: 42px; flex: 0 0 72px; }
 }
+
+
+/* ============================================================
+   WAWANCARA RAPOTAN (js/16-wawancara-raport.js)
+   ============================================================ */
+.wr-baris { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; border: 1px solid #e5e7eb; border-radius: 12px; padding: 8px 10px; margin-bottom: 8px; background: #fff; }
+.wr-baris.selesai { border-color: #86efac; background: #f0fdf4; }
+.wr-baris-nama { display: flex; flex-direction: column; min-width: 0; }
+.wr-baris-nama span { font-size: 11px; color: #6b7280; }
+.wr-baris-aksi { display: flex; align-items: center; gap: 6px; }
+.wr-btn-kecil { padding: 6px 10px; font-size: 12px; min-height: 36px; }
+.wr-status { font-size: 11px; padding: 2px 8px; border-radius: 999px; background: #f3f4f6; color: #6b7280; white-space: nowrap; }
+.wr-status.selesai { background: #dcfce7; color: #166534; }
+.wr-status.sebagian { background: #fef3c7; color: #92400e; }
+.wr-kepala-form { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.wr-petunjuk { font-size: 12px; color: #1e40af; background: #eff6ff; border-radius: 8px; padding: 6px 10px; margin-bottom: 10px; }
+.wr-bidang { border: 1px solid #e5e7eb; border-radius: 12px; padding: 10px; margin-bottom: 10px; background: #fff; }
+.wr-bidang-judul { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-weight: 700; font-size: 14px; margin-bottom: 8px; }
+.wr-butir { padding: 8px 0; border-top: 1px dashed #e5e7eb; }
+.wr-butir:first-of-type { border-top: 0; }
+.wr-butir-teks { font-size: 13px; margin-bottom: 6px; }
+.wr-pilihan { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.wr-pilih { min-height: 40px; border: 1.5px solid #d1d5db; border-radius: 10px; background: #f9fafb; color: #374151; font-family: inherit; font-size: 13px; cursor: pointer; }
+.wr-pilih.on.p1 { border-color: #dc2626; background: #fee2e2; color: #991b1b; font-weight: 700; }
+.wr-pilih.on.p2 { border-color: #d97706; background: #fef3c7; color: #92400e; font-weight: 700; }
+.wr-pilih.on.p3 { border-color: #059669; background: #d1fae5; color: #065f46; font-weight: 700; }
+.wr-semua { margin-top: 6px; text-align: right; }
+.wr-ringkas-hasil { font-size: 13px; background: #f0fdf4; border-radius: 8px; padding: 8px 10px; }
+.wr-lencana { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: #f3f4f6; color: #374151; }
+.wr-lencana.wr-hijau, .wr-hijau { background: #dcfce7; color: #166534; }
+.wr-lencana.wr-kuning, .wr-kuning { background: #fef3c7; color: #92400e; }
+.wr-lencana.wr-merah, .wr-merah { background: #fee2e2; color: #991b1b; }
+.wr-tabel { width: 100%; border-collapse: collapse; font-size: 12px; }
+.wr-tabel th, .wr-tabel td { border: 1px solid #e5e7eb; padding: 6px 4px; text-align: center; white-space: nowrap; }
+.wr-tabel th:first-child, .wr-tabel td:first-child { position: sticky; left: 0; background: #fff; }
+.wr-belum-isi { color: #9ca3af; }
+body.dark-mode .wr-baris, body.dark-mode .wr-bidang { background: #1e293b; border-color: #334155; }
+body.dark-mode .wr-baris.selesai { background: #12302a; border-color: #166534; }
+body.dark-mode .wr-butir { border-color: #334155; }
+body.dark-mode .wr-pilih { background: #0f172a; border-color: #475569; color: #e2e8f0; }
+body.dark-mode .wr-petunjuk { background: #1e293b; color: #bfdbfe; }
+body.dark-mode .wr-ringkas-hasil { background: #12302a; color: #d1fae5; }
+body.dark-mode .wr-tabel th, body.dark-mode .wr-tabel td { border-color: #334155; }
+body.dark-mode .wr-tabel th:first-child, body.dark-mode .wr-tabel td:first-child { background: #1e293b; }
