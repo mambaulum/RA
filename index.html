@@ -350,6 +350,7 @@
             <div class="menu-item" data-page="rapor-narasi"><span class="icon"><i data-lucide="scroll-text"></i></span> Rapor Narasi</div>
             <div class="menu-item" data-page="journal"><span class="icon"><i data-lucide="notebook-pen"></i></span> Jurnal Mengajar</div>
             <div class="menu-item" data-page="kebiasaan"><span class="icon"><i data-lucide="sunrise"></i></span> 7 Kebiasaan Anak</div>
+            <div class="menu-item" data-page="wawancara-raport"><span class="icon"><i data-lucide="messages-square"></i></span> Wawancara Rapotan</div>
           </div>
         </div>
         <div class="menu-group" data-group="guru">
@@ -988,6 +989,34 @@
       </div>
 
       <!-- ============================================================
+           PAGE: WAWANCARA RAPOTAN (wawancara orang tua saat pengambilan raport)
+      ============================================================ -->
+      <div id="page-wawancara-raport" class="page-content" style="display:none;">
+        <div class="card">
+          <h3 style="font-size:18px;font-weight:700;margin-bottom:4px;">💬 Wawancara Rapotan</h3>
+          <p style="color:#6b7280;font-size:13px;margin-bottom:12px;">Wawancara singkat dengan orang tua saat mengambil raport tentang kebiasaan anak di rumah. Cukup klik pilihan Belum / Kadang / Sering. Hasilnya dihitung otomatis dan bisa dicetak untuk dilampirkan di raport.</p>
+          <div style="display:flex;gap:8px;margin-bottom:12px;">
+            <button class="btn btn-primary" id="wrTabIsi" onclick="wrGantiTab('isi')" style="flex:1;">📝 Isi Wawancara</button>
+            <button class="btn btn-soft" id="wrTabRekap" onclick="wrGantiTab('rekap')" style="flex:1;">📊 Rekap</button>
+          </div>
+          <div class="grid-3" style="margin-bottom:8px;">
+            <div><label class="label">Semester</label><select class="field" id="wrSemester" onchange="wrGantiPeriode()"><option value="1">Semester 1 (Ganjil)</option><option value="2">Semester 2 (Genap)</option></select></div>
+            <div><label class="label">Kelas</label><select class="field" id="wrKelas" onchange="wrRender()"></select></div>
+            <div style="grid-column:1/-1;"><input type="text" class="field" id="wrCari" placeholder="🔍 Cari nama siswa..." oninput="wrRender()"></div>
+          </div>
+          <div id="wrPanelIsi">
+            <div id="wrRingkas" style="font-size:12px;color:#065f46;background:#ecfdf5;border-radius:8px;padding:6px 10px;margin-bottom:8px;"></div>
+            <div id="wrDaftar"></div>
+            <div id="wrFormWrap" style="display:none;"></div>
+          </div>
+          <div id="wrPanelRekap" style="display:none;">
+            <div id="wrRekapHasil"></div>
+            <button class="btn btn-success" style="margin-top:12px;" onclick="wrCetakRekap()">🖨️ Cetak Rekap (PDF)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================================
            PAGE: JOURNAL
       ============================================================ -->
       <div id="page-journal" class="page-content" style="display:none;">
@@ -1580,7 +1609,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js"></script>
   <script src="https://unpkg.com/lucide@0.462.0/dist/umd/lucide.js"></script>
   <script src="js/00-core.js?v=6"></script>
-  <script src="js/01-auth.js?v=7"></script>
+  <script src="js/01-auth.js?v=8"></script>
   <script src="js/02-nav-dashboard.js?v=6"></script>
   <script src="js/03-students.js?v=5"></script>
   <script src="js/04-subjects-attendance-infaq.js?v=5"></script>
@@ -1595,6 +1624,7 @@
   <script src="js/13-appinit.js?v=5"></script>
   <script src="js/14-kebiasaan.js?v=1"></script>
   <script src="js/15-jadwal-ujian-aturan.js?v=5"></script>
+  <script src="js/16-wawancara-raport.js?v=4"></script>
 
   <!-- Tombol mengambang (FAB) gaya WhatsApp - default: scroll ke atas.
        Hanya tampil di dalam appPage (setelah login) dan saat halaman

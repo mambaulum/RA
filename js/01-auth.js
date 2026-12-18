@@ -129,16 +129,16 @@
     // supaya tidak bisa dilewati dengan memanggil showPage('...') langsung
     // dari console browser.
     const ROLE_PAGES = {
-      admin: ['dashboard', 'profil', 'students', 'buku-induk', 'subjects', 'attendance', 'grades', 'anekdot', 'rapor-narasi', 'journal', 'kebiasaan', 'teacher-attendance',
+      admin: ['dashboard', 'profil', 'students', 'buku-induk', 'subjects', 'attendance', 'grades', 'anekdot', 'rapor-narasi', 'journal', 'kebiasaan', 'wawancara-raport', 'teacher-attendance',
         'rekap', 'rekap-nilai', 'honor', 'surat', 'jadwal', 'kalender-akademik', 'jadwal-ujian', 'promotion', 'alumni', 'setting-jam', 'laporan', 'user-management', 'admin'
       ],
-      kepsek: ['dashboard', 'profil', 'students', 'buku-induk', 'subjects', 'attendance', 'grades', 'anekdot', 'rapor-narasi', 'journal', 'kebiasaan', 'teacher-attendance',
+      kepsek: ['dashboard', 'profil', 'students', 'buku-induk', 'subjects', 'attendance', 'grades', 'anekdot', 'rapor-narasi', 'journal', 'kebiasaan', 'wawancara-raport', 'teacher-attendance',
         'rekap', 'rekap-nilai', 'honor', 'surat', 'jadwal', 'kalender-akademik', 'jadwal-ujian', 'promotion', 'alumni', 'setting-jam', 'laporan'
       ],
-      wali_kelas: ['dashboard', 'profil', 'students', 'subjects', 'attendance', 'grades', 'anekdot', 'rapor-narasi', 'journal', 'kebiasaan', 'teacher-attendance',
+      wali_kelas: ['dashboard', 'profil', 'students', 'subjects', 'attendance', 'grades', 'anekdot', 'rapor-narasi', 'journal', 'kebiasaan', 'wawancara-raport', 'teacher-attendance',
         'rekap', 'surat', 'jadwal', 'kalender-akademik', 'jadwal-ujian'
       ],
-      guru: ['dashboard', 'profil', 'attendance', 'grades', 'anekdot', 'rapor-narasi', 'journal', 'kebiasaan', 'riwayat-absen-saya', 'surat', 'jadwal', 'kalender-akademik', 'jadwal-ujian']
+      guru: ['dashboard', 'profil', 'attendance', 'grades', 'anekdot', 'rapor-narasi', 'journal', 'kebiasaan', 'wawancara-raport', 'riwayat-absen-saya', 'surat', 'jadwal', 'kalender-akademik', 'jadwal-ujian']
     };
 
     // Infaq TIDAK memakai ROLE_PAGES biasa - ini per-AKUN (petugas yang
@@ -606,6 +606,10 @@
         let infoSekolahHtml = '';
         try { if (typeof juPortalHtml === 'function') infoSekolahHtml = await juPortalHtml(student.kelas); } catch (e) { console.warn('Info sekolah portal gagal dimuat:', e); }
 
+        // Hasil Wawancara Rapotan (js/16-wawancara-raport.js). Juga dibungkus sendiri: bila gagal, portal tetap tampil.
+        let wawancaraHtml = '';
+        try { if (typeof wrPortalHtml === 'function') wawancaraHtml = await wrPortalHtml(studentId, tahunAjaranSnap.val()); } catch (e) { console.warn('Wawancara rapotan portal gagal dimuat:', e); }
+
         content.innerHTML = `
           <div style="text-align:center;margin-bottom:16px;">
             <div style="width:64px;height:64px;border-radius:50%;background:#0f3b2c;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:26px;margin:0 auto 10px;overflow:hidden;">${fotoUrl ? `<img src="${fotoUrl}" style="width:100%;height:100%;object-fit:cover;">` : escapeHtml((student.nama || '?').trim().charAt(0).toUpperCase())}</div>
@@ -635,6 +639,8 @@
             <p style="font-size:13px;font-weight:700;color:#374151;margin-bottom:6px;">🗒️ Catatan Terbaru dari Guru</p>
             ${anekdotHtml}
           </div>
+
+          ${wawancaraHtml}
 
           <div id="portalSecInfaq" style="background:#fffbeb;border-radius:12px;padding:14px;">
             <p style="font-size:12px;color:#92400e;font-weight:600;margin-bottom:2px;">💵 Infaq Bulan ${escapeHtml(namaBulan)}</p>
